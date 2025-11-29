@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "DemoExpoApp",
+    "slug": "demo-expo-app",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.example.demoexpoapp"
+    }
+  }
+}

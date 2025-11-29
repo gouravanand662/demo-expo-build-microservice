@@ -1,0 +1,14 @@
+{
+  "name": "demo-expo-app",
+  "version": "1.0.0",
+  "main": "App.js",
+  "scripts": {
+    "start": "expo start --tunnel",
+    "android": "expo run:android || echo \"requires android environment\""
+  },
+  "dependencies": {
+    "expo": "~48.0.0",
+    "react": "18.2.0",
+    "react-native": "0.71.8"
+  }
+}

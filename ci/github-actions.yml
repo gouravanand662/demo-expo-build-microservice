@@ -1,0 +1,25 @@
+# Example GitHub Actions workflow (runs on self-hosted runner with Docker)
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Docker Build
+        run: |
+          docker build -t demo-android-builder:latest docker/
+      - name: Run build
+        run: |
+          docker run --rm -v ${{ github.workspace }}:/workspace demo-android-builder:latest /workspace
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: android/app/build/outputs/apk/release/*.apk
