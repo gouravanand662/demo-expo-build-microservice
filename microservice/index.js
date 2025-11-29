@@ -18,7 +18,7 @@ const fs = require('fs');
 const app = express();
 app.use(bodyParser.json());
 
-const BUILDS_DIR = process.env.BUILDS_DIR || '/tmp/builds';
+const BUILDS_DIR = process.env.BUILDS_DIR || path.join(__dirname, "builds");
 
 if (!fs.existsSync(BUILDS_DIR)) fs.mkdirSync(BUILDS_DIR, { recursive: true });
 
